@@ -85,7 +85,14 @@ def extract_topic(text: str) -> str:
 
 
 MATH_ONLY = re.compile(r"^[\d\s\+\-\*\/\%\^\(\)\.a-zA-Z]+$")
-MATH_FUNCS = {"sin", "cos", "tan", "sqrt", "log", "log10", "exp", "radians", "degrees", "factorial", "pi", "e"}
+MATH_FUNCS = {
+    "sin", "cos", "tan", "asin", "acos", "atan",
+    "sinh", "cosh", "tanh",
+    "sqrt", "cbrt", "log", "log10", "log2", "exp",
+    "ceil", "floor", "fabs", "factorial",
+    "degrees", "radians", "abs", "round", "min", "max", "sum",
+    "pi", "e", "tau", "inf",
+}
 
 
 def looks_like_math(text: str) -> bool:

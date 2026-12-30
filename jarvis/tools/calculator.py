@@ -87,7 +87,7 @@ _MATH_FUNCTIONS = {
     "tanh": math.tanh,
 
     "sqrt": math.sqrt,
-    "cbrt": lambda x: x ** (1 / 3),
+    "cbrt": math.cbrt,
 
     "log": math.log,
     "log10": math.log10,

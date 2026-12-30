@@ -39,12 +39,16 @@ class TestJarvisParser(unittest.TestCase):
         self.assertTrue(looks_like_math("sqrt(16)"))
         self.assertTrue(looks_like_math("calculate sin(pi/2)"))
         self.assertTrue(looks_like_math("factorial(5)"))
+        self.assertTrue(looks_like_math("cbrt(-8)"))
+        self.assertTrue(looks_like_math("asin(1)"))
+        self.assertTrue(looks_like_math("tau * 2"))
         self.assertFalse(looks_like_math("what is the weather in Tokyo"))
 
     def test_extract_expression(self):
         self.assertEqual(extract_expression("calculate 2+2"), "2+2")
         self.assertEqual(extract_expression("solve sin(pi/2)"), "sin(pi/2)")
         self.assertEqual(extract_expression("calculate factorial(5)"), "factorial(5)")
+        self.assertEqual(extract_expression("calculate cbrt(-8)"), "cbrt(-8)")
         self.assertEqual(extract_expression("random text"), "")
 
 
@@ -62,6 +66,11 @@ class TestJarvisTools(unittest.TestCase):
         self.assertEqual(res.text, "5")
         res = calc.execute({"input": "sin(pi/2)", "memory": self.memory})
         self.assertEqual(res.text, "1")
+        # Cube roots must remain real for negative inputs.
+        res = calc.execute({"input": "cbrt(-8)", "memory": self.memory})
+        self.assertEqual(res.text, "-2")
+        res = calc.execute({"input": "cbrt(27)", "memory": self.memory})
+        self.assertAlmostEqual(float(res.text), 3.0)
         # Error cases
         res = calc.execute({"input": "unknown(25)", "memory": self.memory})
         self.assertEqual(res.text, "That does not look like a math expression.")
